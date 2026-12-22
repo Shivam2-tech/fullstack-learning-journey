@@ -8,6 +8,10 @@ app.use(cors());
 app.use(express.json());
 DBConnect();
 app.use("/notes",route);
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'awake' });
+});
+
 
 const PORT=process.env.PORT || 3000;
 app.listen(PORT,"0.0.0.0", () => {
